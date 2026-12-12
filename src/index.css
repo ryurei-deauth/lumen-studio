@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="black"] {
+  --surface: #141414;
+  --ink: #F7CD15;
+  --ink-muted: rgba(247, 205, 21, 0.62);
+  --surface-hover: rgba(247, 205, 21, 0.12);
+  --viewport: #1A1A1A;
+}
+
+[data-theme="yellow"] {
+  --surface: #F7CD15;
+  --ink: #141414;
+  --ink-muted: rgba(20, 20, 20, 0.58);
+  --surface-hover: rgba(20, 20, 20, 0.08);
+  --viewport: #1A1A1A;
+}
+
+[data-theme="paper"] {
+  --surface: #F2F2EE;
+  --ink: #141414;
+  --ink-muted: rgba(20, 20, 20, 0.56);
+  --surface-hover: rgba(20, 20, 20, 0.07);
+  --viewport: #1A1A1A;
+}
+
+* {
+  box-sizing: border-box;
+  border-radius: 0px;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--surface);
+  color: var(--ink);
+  font-family: "Helvetica Neue", "Inter", "Helvetica", "Arial", sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.studio-viewport-grid {
+  background-color: var(--viewport);
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.studio-checkerboard {
+  background-color: #1E1E1E;
+  background-image:
+    linear-gradient(45deg, #262626 25%, transparent 25%),
+    linear-gradient(-45deg, #262626 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #262626 75%),
+    linear-gradient(-45deg, transparent 75%, #262626 75%);
+  background-size: 24px 24px;
+  background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+}
+
+/* Swiss hairline range slider */
+input[type="range"].studio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 16px;
+  background: transparent;
+  outline: none;
+  cursor: pointer;
+  margin: 0;
+}
+
+input[type="range"].studio-slider::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 1px;
+  background: var(--ink);
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 7px;
+  height: 13px;
+  margin-top: -6px;
+  border-radius: 0px;
+  background: var(--ink);
+  border: none;
+}
+
+input[type="range"].studio-slider:hover::-webkit-slider-thumb {
+  width: 9px;
+}
+
+input[type="range"].studio-slider::-moz-range-track {
+  width: 100%;
+  height: 1px;
+  background: var(--ink);
+}
+
+input[type="range"].studio-slider::-moz-range-thumb {
+  width: 7px;
+  height: 13px;
+  border-radius: 0px;
+  background: var(--ink);
+  border: none;
+  cursor: pointer;
+}
+
+/* Flat square color input */
+input[type="color"].swiss-color {
+  -webkit-appearance: none;
+  appearance: none;
+  padding: 0;
+  border: 1px solid var(--ink);
+  background: transparent;
+  border-radius: 0px;
+  cursor: pointer;
+}
+
+input[type="color"].swiss-color::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+input[type="color"].swiss-color::-webkit-color-swatch {
+  border: none;
+  border-radius: 0px;
+}
+
+/* Flat hairline scrollbar for inspector */
+.studio-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.studio-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.studio-scroll::-webkit-scrollbar-thumb {
+  background: var(--ink);
+  border-radius: 0px;
+}
